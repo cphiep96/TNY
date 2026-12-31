@@ -1,0 +1,28 @@
+[package]
+name = "tny-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tny-shared.workspace = true
+serde = { workspace = true, features = ["rc"] }
+serde_json.workspace = true
+chrono = { workspace = true, features = ["wasmbind"] }
+dioxus = { version = "0.7.10", features = ["web", "router"] }
+dioxus-primitives = { git = "https://github.com/DioxusLabs/components", rev = "8db95e8d6e024f3181547100ba74724db0793780", features = ["web"] }
+gloo-net = "0.8.0"
+gloo-timers = { version = "0.4.1", features = ["futures"] }
+wasm-bindgen = "0.2.131"
+js-sys = "0.3.108"
+wasm-bindgen-futures = "0.4.81"
+pulldown-cmark = "0.13.6"
+web-sys = { version = "0.3.108", features = [
+  "AbortController", "AbortSignal", "Blob", "Url", "Clipboard", "DataTransfer", "Document", "DomRect", "DragEvent", "Element",
+  "Event", "EventSource", "File", "FileList", "FormData", "Headers", "HtmlElement", "HtmlInputElement", "KeyboardEvent",
+  "Location", "MediaQueryList", "MessageEvent", "Navigator", "Node", "NodeList", "ReadableStream",
+  "ReadableStreamDefaultReader", "Request", "RequestInit", "Response", "ScrollIntoViewOptions", "ScrollLogicalPosition", "Storage",
+  "TextDecoder", "TextDecodeOptions", "Window",
+] }
+dioxus-icons = "0.1"
+gloo-events = "0.3.1"

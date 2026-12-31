@@ -1,0 +1,34 @@
+/* Logo và tên tổ chức */
+.mark { display: inline-flex; align-items: center; gap: 8px; min-width: 0; } .logo { display: block; width: auto; height: 26px; max-width: 160px; object-fit: contain; flex: none; } .auth .logo { height: 40px; max-width: 260px; } .brand-name { max-width: 22ch; } .on-dark { display: none; }
+[data-theme="dark"] .mark.two .on-light, [data-topbar] .top .mark.two .on-light { display: none; } [data-theme="dark"] .mark.two .on-dark, [data-topbar] .top .mark.two .on-dark { display: block; }
+.auth-welcome { max-width: 46ch; color: var(--ink-2); font-size: 15px; white-space: pre-line; }
+
+/* Thanh trên theo màu thương hiệu; bảng nổi bên trong giữ màu thường */
+[data-topbar] .top { background: var(--tb); border-color: transparent; color: var(--tb-ink); }
+[data-topbar] .top > :is(.brand, .icon-btn), [data-topbar] .top-right > :is(.btn-ghost, .icon-btn), [data-topbar] .top-search, [data-topbar] .top-search input, [data-topbar] .top-search input::placeholder { color: inherit; }
+[data-topbar] .top > .icon-btn:hover, [data-topbar] .top-right > :is(.btn-ghost, .icon-btn):is(:hover, [aria-expanded="true"], [aria-pressed="true"]) { background: rgb(from var(--tb-ink) r g b / 18%); color: inherit; }
+[data-topbar] .top-search { border-color: transparent; background: rgb(from var(--tb-ink) r g b / 15%); } [data-topbar] .top-search:focus-within { outline-color: var(--tb-ink); background: rgb(from var(--tb-ink) r g b / 22%); }
+[data-topbar] .top .btn-create { background: var(--tb-ink); color: var(--tb); } [data-topbar] .top .btn-create:hover { background: rgb(from var(--tb-ink) r g b / 86%); }
+[data-topbar] .top > *:focus-visible, [data-topbar] .top-right > *:focus-visible { outline-color: var(--tb-ink); }
+
+/* Ảnh nền trang đăng nhập và trang chủ: nội dung nằm trên tấm nền để luôn đọc rõ */
+[data-login-img] .auth { background: var(--bg) var(--login-img) center / cover no-repeat; } [data-login-img] .auth-form { width: min(440px, 100%); padding: 28px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-pop); }
+[data-home-img] .content:has(> .home-page) { background: var(--bg) var(--home-img) center / cover no-repeat; } [data-home-img] .home-page { margin-block: 28px; padding: 24px 28px 32px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--surface) 93%, transparent); }
+
+/* Bảng có ảnh nền: phủ lớp tối nhẹ để chữ trên tiêu đề luôn rõ */
+.board.has-img { background: linear-gradient(rgb(0 0 0 / 52%), rgb(0 0 0 / 26%) 130px), var(--board) var(--board-img) center / cover no-repeat; } .bcard.has-img { background: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 45%)), var(--board) var(--board-img) center / cover no-repeat; } .side-dot.has-img, [data-theme="dark"] .side-dot.has-img { background: var(--board) var(--board-thumb, var(--board-img)) center / cover; }
+
+/* Trang cấu hình */
+.accent-dot { width: 32px; height: 32px; border: 0; border-radius: 50%; cursor: pointer; } .accent-dot[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.accent-any { width: 40px; height: 32px; padding: 2px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); cursor: pointer; } .btn-line .accent-any { width: 24px; height: 20px; padding: 0; border: 0; } [data-on="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .bp { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); color: var(--ink); }
+.bp-light { --bg: #f2f5f4; --surface: #fff; --line: #d3dcd9; --ink: #17211f; --accent: #0c6b62; --on-accent: #fff; --accent-soft: #d3ebe7; --accent-ink: #0a544d; } .bp-dark { --bg: #121817; --surface: #1c2422; --line: #323e3b; --ink: #e7eeec; --accent: #55bcae; --on-accent: #05211d; --accent-soft: #17403b; --accent-ink: #8fdbd0; }
+.bp-top { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--surface); } .bp-bar { background: var(--tb); color: var(--tb-ink); } .bp-body { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 12px; }
+.bp-btn { padding: 6px 12px; border-radius: var(--r-sm); background: var(--accent); color: var(--on-accent); font-weight: 500; } .bp-soft { padding: 4px 10px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; } .bp-link { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.brand-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; } .image-slot { display: flex; flex-direction: column; gap: 6px; } .image-slot .muted { font-size: 13px; }
+.image-box { display: grid; place-items: center; height: 120px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); background: #f2f5f4; } .image-box.dark { background: #1c2422; } .image-box .muted { color: #5e6c67; } .image-box.dark .muted { color: #94a39e; } .image-box img { width: 100%; height: 100%; object-fit: cover; } .image-box[data-logo="true"] img { width: auto; height: auto; max-width: 80%; max-height: 64px; object-fit: contain; }
+@media (max-width: 860px) { .top .brand-name { display: none; } .logo { max-width: 96px; } }
+@media (max-width: 720px) { .bp-pair { grid-template-columns: 1fr; } [data-home-img] .home-page { margin: 0; border-radius: 0; } }
+
+/* Thư viện hình nền */
+.papers { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 8px; } .paper { display: flex; flex-direction: column; gap: 4px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink-2); font-size: 12.5px; text-align: left; cursor: pointer; } .paper img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); } .paper:hover { color: var(--ink); } .paper:hover img { filter: brightness(1.06); } .paper[aria-checked="true"] { color: var(--accent-ink); font-weight: 600; } .paper[aria-checked="true"] img { outline: 2px solid var(--accent); outline-offset: 2px; }

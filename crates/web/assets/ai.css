@@ -1,0 +1,15 @@
+/* Khung trợ lý AI. Vị trí khi màn hình hẹp do shell.css quyết định. */
+.ai { grid-area: ai; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface); border-left: 1px solid var(--line); }
+.ai-head { display: flex; align-items: center; gap: 2px; flex: none; min-height: 48px; padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--line); } .ai-head h2 { font-size: 15px; } .ai-head .icon-btn.on { background: var(--accent-soft); color: var(--accent-ink); }
+.ai-log { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 16px; overflow-y: auto; overscroll-behavior: contain; } .ai-log > * { flex: none; } .ai-log:focus-visible { outline-offset: -2px; }
+.ai-me { padding: 9px 12px; border-radius: var(--r); background: var(--sunken); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-step { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--ink-3); font-size: 13px; } .ai-step + .ai-step { margin-top: -9px; } .ai-step > svg, .ai-step > .spin { flex: none; }
+.ai-step[data-ok="true"] > svg { color: var(--ok); } .ai-step[data-ok="false"], .ai-step[data-ok="false"] > svg { color: var(--danger); } .ai-state { flex: none; margin-left: auto; font-size: 12px; }
+.ai-error { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: var(--r); background: var(--danger-soft); color: var(--danger); overflow-wrap: anywhere; }
+.ai-start { display: flex; flex-direction: column; gap: 10px; margin: auto 0 0; } .ai-start h3 { font-size: 15px; } .ai-start ul { margin: 0 -10px; padding: 0; list-style: none; }
+.ai-start li button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px; padding: 7px 10px; border: 0; border-radius: var(--r-sm); background: none; text-align: left; cursor: pointer; } .ai-start li button:hover { background: var(--hover); } .ai-start li svg { flex: none; color: var(--ink-3); }
+.ai-form { position: relative; display: flex; flex-direction: column; gap: 8px; flex: none; padding: 12px 16px 14px; border-top: 1px solid var(--line); } .ai-form textarea.input { min-height: 62px; max-height: min(260px, 40dvh); resize: none; field-sizing: content; }
+.ai-down { position: absolute; top: -44px; left: 50%; transform: translateX(-50%); box-shadow: var(--shadow-card); }
+.ai-chats { display: flex; flex-direction: column; gap: 1px; margin: -6px -8px; padding: 0; list-style: none; } .ai-chats li { display: flex; align-items: center; gap: 2px; }
+.ai-chat { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 7px 8px; border: 0; border-radius: var(--r-sm); background: none; text-align: left; cursor: pointer; } .ai-chat:hover:not(:disabled) { background: var(--hover); } .ai-chat[aria-current] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; } .ai-chat > span { display: block; max-width: 100%; }
+@media (max-width: 720px) { .ai-start li button, .ai-chat { min-height: 44px; } }

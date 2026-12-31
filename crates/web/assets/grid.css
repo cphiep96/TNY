@@ -1,0 +1,22 @@
+.grid-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.grid-quick { display: flex; align-items: center; gap: 8px; width: 240px; height: 32px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink-3); } .grid-quick:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+.grid-quick input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); } .grid-quick input::placeholder { color: var(--ink-3); opacity: 1; }
+.grid-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 280px; min-height: 28px; padding: 2px 8px; border: 0; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent-ink); font-size: 13px; font-weight: 500; cursor: pointer; } .grid-chip:hover { text-decoration: line-through; } .grid-chip svg { flex: none; }
+.grid-count { margin-left: auto; font-size: 13px; white-space: nowrap; }
+th:has(> .grid-head) { padding: 2px 4px; }
+.grid-head { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 30px; padding: 3px 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink-2); font-size: 12.5px; font-weight: 500; text-align: left; white-space: nowrap; cursor: pointer; } .grid-head:hover, .grid-head[aria-expanded="true"] { background: var(--hover); color: var(--ink); } .grid-head.on { background: var(--accent-soft); color: var(--accent-ink); }
+.grid-head > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+/* Tay kéo đổi độ rộng cột: vạch mảnh hiện khi rê vào hàng tiêu đề. Màn hình cảm ứng dùng nút trong bảng nổi. */
+.grid-grip { position: absolute; top: 0; right: 0; bottom: 0; width: 9px; cursor: col-resize; touch-action: none; } .grid-grip::before { content: ""; position: absolute; top: 8px; bottom: 8px; right: 0; width: 1px; background: var(--line-strong); opacity: 0; } thead:hover .grid-grip::before { opacity: .55; } .grid-grip:hover::before, .grid-grip[data-on="true"]::before { top: 0; bottom: 0; width: 2px; background: var(--accent); opacity: 1 !important; }
+@media (pointer: coarse) { .grid-grip { display: none; } }
+.grid-size { display: flex; align-items: center; gap: 2px; padding-top: 8px; border-top: 1px solid var(--line); } .grid-size .btn-line { margin-left: 6px; } .pop-body > .grid-size + .menu-item { margin: -4px -8px 0; width: calc(100% + 16px); }
+.grid-note { font-size: 12.5px; } .grid-cols { margin: 0 -6px; padding: 0; list-style: none; max-height: 320px; overflow-y: auto; } .grid-cols li { display: flex; align-items: center; gap: 2px; padding-right: 4px; border-radius: var(--r-sm); } .grid-cols li:hover { background: var(--hover); } .grid-cols li[data-dragging="true"] { background: var(--accent-soft); } .grid-cols .check { min-width: 0; } .grid-cols .check:hover { background: none; }
+.grid-drag { display: grid; place-items: center; width: 22px; align-self: stretch; flex: none; color: var(--ink-3); cursor: grab; } .grid-reset { align-self: flex-start; }
+.grid-head svg { flex: none; } .grid-hint { display: inline-flex; opacity: .45; } .grid-head:hover .grid-hint, .grid-head:focus-visible .grid-hint { opacity: 1; }
+.grid-sort { display: flex; flex-direction: column; margin: -4px -8px 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); } .grid-picks { max-height: 260px; overflow-y: auto; } .grid-bad { color: var(--danger); font-size: 12.5px; }
+.grid-none { position: sticky; left: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 16px; color: var(--ink-3); text-align: center; }
+@media (max-width: 720px) { .grid-quick { width: 100%; } .grid-count { margin-left: 0; } .grid-head { min-height: 40px; } }
+@media print {
+  .grid-grip, .grid-bar, .grid-none, .grid-head svg, .grid-hint, .pop { display: none !important; }
+  .grid-head, .grid-head.on { min-height: 0; padding: 0; background: none; color: inherit; font-size: inherit; white-space: normal; }
+}

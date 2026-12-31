@@ -1,0 +1,16 @@
+/* Ô nhập ngày, tháng và lịch chọn ngày. */
+.dt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.dt-box { position: relative; } .dt-box > .input { padding-right: 38px; font-variant-numeric: tabular-nums; } .dt-box > .input[aria-invalid="true"] { border-color: var(--danger); } .dt-box > .input[aria-invalid="true"]:focus-visible { outline-color: var(--danger); }
+.dt-btn { position: absolute; top: 2px; right: 2px; bottom: 2px; display: grid; place-items: center; width: 32px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink-3); cursor: pointer; } .dt-btn:is(:hover, [aria-expanded="true"]) { background: var(--hover); color: var(--ink); }
+.dt.dt :focus-visible { outline-color: var(--accent); }
+.dt-error { color: var(--danger); font-size: 12.5px; font-weight: 500; }
+.dt-box > .pop { width: 304px; }
+.dt-head { display: flex; align-items: center; justify-content: space-between; margin: -4px -6px 0; } .dt-head .btn-ghost { font-weight: 600; color: var(--ink); }
+.dt-days > [role="row"], .dt-months > [role="row"] { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; } .dt-months > [role="row"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dt-days, .dt-months { display: flex; flex-direction: column; gap: 2px; }
+.dt-days [role="columnheader"] { padding: 2px 0 4px; color: var(--ink-3); font-size: 12px; font-weight: 500; text-align: center; }
+.dt-cell { height: 34px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink); cursor: pointer; } .dt-months .dt-cell { height: 40px; } .dt-cell:hover { background: var(--hover); }
+.dt-cell[data-outside="true"] { color: var(--ink-3); } .dt-cell[aria-current] { box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600; } .dt-cell[aria-selected="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; } .dt-cell[aria-disabled="true"] { color: var(--ink-3); opacity: .5; cursor: not-allowed; } .dt-cell[aria-disabled="true"]:hover { background: none; }
+.dt-clock { display: flex; align-items: center; gap: 10px; } .dt-clock label { font-size: 13px; font-weight: 500; } .dt-clock .input { width: 84px; }
+.dt-quick { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); } .dt-quick button { min-height: 30px; font-size: 13px; } .dt-quick .btn-ghost { margin-left: auto; }
+.filter-range:has(.dt) { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: start; } .filter-range:has(.dt) > .muted { line-height: 36px; } .filter-range .dt-box > .input { padding-right: 32px; } .filter-range .dt-btn { width: 28px; }
+@media (max-width: 720px) { .dt-box > .input { min-height: 42px; font-size: 16px; } .dt-btn { width: 40px; } .dt-box > .pop { width: min(340px, calc(100vw - 16px)); } .dt-cell { height: 42px; } .dt-quick button { min-height: 40px; } .filter-range:has(.dt) > .muted { line-height: 42px; } .filter-range .dt-box > .input { font-size: 14px; } }

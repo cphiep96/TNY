@@ -1,0 +1,8 @@
+[application]
+name = "tny-web"
+
+[web.app]
+title = "TNY"
+
+[web.watcher]
+watch_path = ["src", "assets"]

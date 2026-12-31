@@ -1,0 +1,36 @@
+[workspace]
+resolver = "3"
+members = ["crates/shared", "crates/server", "crates/web"]
+default-members = ["crates/shared", "crates/server"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
+tny-shared = { path = "crates/shared" }
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package."*"]
+opt-level = 1
+
+[profile.release]
+# Không dùng strip = true: nó xóa cả phần dữ liệu mà wasm-bindgen cần.
+strip = "debuginfo"
+debug = false
+
+[profile.wasm-dev]
+inherits = "dev"
+opt-level = 1
+
+[profile.server-dev]
+inherits = "dev"
+
+[profile.android-dev]
+inherits = "dev"

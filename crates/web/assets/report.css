@@ -1,0 +1,33 @@
+/* Báo cáo theo kỳ: trên màn hình và khi in. */
+.rp-month { width: 132px; } .rp-month .dt-box > .input { min-height: 32px; padding-block: 2px; }
+.rp-doc { display: flex; flex-direction: column; gap: 14px; min-width: min-content; padding: 20px 22px 40px; }
+.rp-head h2 { font-size: 19px; } .rp-board { color: var(--ink-2); font-weight: 500; overflow-wrap: anywhere; } .rp-only-print { display: none; }
+.rp-text { max-width: 72ch; font-size: 15.5px; line-height: 1.6; } .rp-text strong { font-weight: 600; } .rp-late { color: var(--danger); font-weight: 500; }
+.rp-notes { max-width: 84ch; font-size: 13px; } .rp-notes p + p { margin-top: 2px; } .rp-narrowed { color: var(--ink-2); font-weight: 500; }
+.rp-setup { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; max-width: 900px; } .rp-setup p { flex: 1 1 320px; }
+.rp-move { display: flex; flex-direction: column; gap: 8px; max-width: 760px; padding: 14px 16px; border-radius: var(--r); background: var(--sunken); } .rp-picks { max-height: 300px; overflow: auto; } .rp-pick-title { flex: 1; min-width: 0; padding: 4px 0; overflow-wrap: anywhere; } .rp-move .check > .num { flex: none; font-size: 12.5px; }
+
+.rp-table { border-collapse: separate; border-spacing: 0; } .rp-table thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); } .rp-table td { padding: 7px 10px; vertical-align: top; }
+.rp-table .rp-right { text-align: right; } .rp-nowrap { white-space: nowrap; } .rp-table .rp-title { min-width: 220px; max-width: 460px; }
+.rp-table .rp-group > th { padding: 16px 10px 6px; color: var(--ink); font-size: 14px; font-weight: 600; } .rp-table tbody .rp-group:hover { background: none; } .rp-group div { display: flex; align-items: center; gap: 8px; white-space: normal; } .rp-group .muted { font-weight: 400; }
+.rp-open { padding: 0; border: 0; border-radius: 3px; background: none; color: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; } .rp-open:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.rp-labels { display: flex; flex-wrap: wrap; gap: 4px; }
+
+@media (max-width: 720px) {
+  .rp-doc { min-width: 0; padding: 14px 14px 32px; } .rp-month { width: 142px; }
+  .rp-wrap { overflow-x: auto; margin-inline: -14px; } .rp-table thead th { position: static; } .rp-group div { position: sticky; left: 10px; width: max-content; max-width: calc(100vw - 28px); }
+}
+
+@page { margin: 14mm 12mm; }
+@media print {
+  /* Chỉ giữ nhánh dẫn tới báo cáo: ẩn mọi phần tử bên cạnh, gỡ khung cuộn của ứng dụng để nội dung chảy qua nhiều trang. */
+  html:has(.rp-doc) { color-scheme: light; }
+  body:has(.rp-doc), body :has(.rp-doc) { display: block !important; position: static !important; width: auto !important; height: auto !important; max-height: none !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; border-radius: 0 !important; background: #fff !important; }
+  body:has(.rp-doc) > :not(:has(.rp-doc)), body :has(.rp-doc) > :not(:has(.rp-doc), .rp-doc) { display: none !important; }
+  .rp-doc { --ink: #000; --ink-2: #000; --ink-3: #333; --line: #999; --surface: #fff; --danger: #000; display: block; padding: 0; background: #fff; color: #000; font-size: 10.5pt; }
+  .rp-doc .rp-no-print { display: none; } .rp-only-print { display: block; }
+  .rp-head { margin-bottom: 10pt; padding-bottom: 6pt; border-bottom: 1px solid #000; } .rp-head h2 { font-size: 16pt; } .rp-text { max-width: none; font-size: 11pt; } .rp-notes { max-width: none; margin: 6pt 0; font-size: 9pt; } .rp-late { font-weight: 700; }
+  .rp-wrap { margin: 0; overflow: visible; } .rp-doc .grid-bar { display: none; } .rp-table { font-size: 9.5pt; } .rp-table thead { display: table-header-group; } .rp-table thead th { position: static; border-bottom: 1px solid #000; }
+  .rp-table tr { break-inside: avoid; } .rp-table .rp-group { break-after: avoid; } .rp-table :is(td, thead th, .rp-group > th) { padding: 4pt 5pt; } .rp-table .rp-group > th { padding-top: 10pt; } .rp-table .rp-title { min-width: 0; max-width: none; } .rp-group div { position: static; }
+  .rp-doc .avatar { display: none; } .rp-doc .chip { padding: 0 4px; border: 1px solid #999; background: none; color: #000; }
+}
